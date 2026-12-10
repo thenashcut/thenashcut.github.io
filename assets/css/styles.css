@@ -446,3 +446,21 @@ a:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* Handwritten Text Accents */
+.handwritten-salutation {
+  display: block;
+  height: 2.3rem;
+  width: auto;
+  margin-bottom: 14px;
+  filter: invert(1) brightness(1.15);
+}
+
+.handwritten-inline {
+  display: inline-block;
+  height: 1.25em;
+  width: auto;
+  vertical-align: -0.22em;
+  margin: 0 3px;
+  filter: invert(1) brightness(1.15);
+}
