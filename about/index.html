@@ -3,225 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>nash</title>
+  <title>About | The Nash Cut — Vinyl DJ in Charlotte, NC</title>
   <link rel="icon" type="image/png" href="/nash_circle_wave2.png" />
-  <style>
-
-    .site-header {
-  width: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 10;
-  padding: 20px 24px;
-}
-
-.site-nav {
-  width: min(1100px, 100%);
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.nav-brand {
-  color: #ffffff;
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  text-transform: lowercase;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.nav-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: color 0.2s ease, opacity 0.2s ease;
-}
-
-.nav-links a:hover {
-  color: #ffffff;
-}
-
-.nav-links a:focus-visible,
-.nav-brand:focus-visible,
-.menu-button:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 5px;
-}
-
-/* Hamburger button is hidden on larger screens. */
-.menu-button {
-  display: none;
-  width: 44px;
-  height: 44px;
-  padding: 10px;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.menu-button span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  margin: 5px 0;
-  background: #ffffff;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-/* Mobile navigation */
-@media (max-width: 700px) {
-  .site-header {
-    padding: 16px 18px;
-  }
-
-  .menu-button {
-    display: block;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 70px;
-    right: 18px;
-    width: min(260px, calc(100vw - 36px));
-    padding: 12px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
-    background: rgba(12, 12, 12, 0.97);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 14px;
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.48);
-  }
-
-  .nav-links.is-open {
-    display: flex;
-  }
-
-  .nav-links a {
-    width: 100%;
-    padding: 8px 14px;
-    border-radius: 8px;
-  }
-
-  .nav-links a:hover {
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .menu-button.is-open span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-
-  .menu-button.is-open span:nth-child(2) {
-    opacity: 0;
-  }
-
-  .menu-button.is-open span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-}
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(circle at center, #2a2a2a 0%, #111 55%, #050505 100%);
-      color: #ffffff;
-      font-family: Arial, Helvetica, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 24px;
-    }
-
-    .content {
-      max-width: 720px;
-      width: 100%;
-      padding: 48px 28px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-      background: rgba(0, 0, 0, 0.28);
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(8px);
-    }
-
-    .logo {
-      width: min(420px, 85vw);
-      height: auto;
-      display: block;
-      margin: 0 auto 24px;
-}
-
-    p {
-      margin: 12px 0;
-      font-size: clamp(1rem, 2.8vw, 1.35rem);
-      line-height: 1.45;
-      color: rgba(255, 255, 255, 0.88);
-    }
-
-    .tagline {
-      color: #ffffff;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-
-    .contact-link {
-      text-decoration: none;
-    }
-
-    .contact-link:hover {
-      opacity: 0.72;
-    }
-    
-    a {
-      color: #ffffff;
-      text-decoration: underline;
-      text-underline-offset: 5px;
-      transition: opacity 0.2s ease;
-    }
-
-    a:hover {
-      opacity: 0.72;
-    }
-
-    .coming-soon {
-      margin-top: 24px;
-      font-size: 0.95rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.58);
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/navigation.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <nav class="site-nav" aria-label="Main navigation">
-      <a class="nav-brand" href="/">
-        Nash
-      </a>
-  
+      <a class="nav-brand" href="/">nash</a>
+
       <button
         class="menu-button"
         type="button"
@@ -233,64 +24,125 @@
         <span></span>
         <span></span>
       </button>
-  
+
       <ul class="nav-links" id="navigation-links">
         <li><a href="/">Home</a></li>
-        <li><a href="/about/">About</a></li>
+        <li><a href="/about/" aria-current="page">About</a></li>
         <li><a href="/schedule/">Schedule</a></li>
         <li><a href="/mixes/">Mixes</a></li>
+        <li><a href="/projects/">Projects</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
     </nav>
-</header>
-  
-  <main class="content">
-    <a href="../">
-      <img
-        src="../Nash_logo_white.svg"
-        alt="The Nash Cut"
-        class="logo"
-      />
-    </a>
-</p>
-    
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <header class="page-header">
+        <p class="section-label">About</p>
+        <h1 class="page-title">The Nash Cut</h1>
+        <p class="page-intro">
+          All-vinyl selector based in Charlotte, NC—curating tactile, screen-free soundscapes for bars, listening rooms, and private gatherings.
+        </p>
+      </header>
+
+      <!-- Two-Column Bio & Lead Photo -->
+      <section class="about-split" aria-label="Biography and booth setup">
+        <div class="about-copy">
+          <p>
+            Dear Listener,
+          </p>
+          <p>
+            I spin all-vinyl sets to escape the screens I stare at during my nine-to-five.
+          </p>
+          <p>
+            Prepare for an odd aural odyssey: a meandering trip through field recordings under an ambient sky; a serpentine stroll stretching across downtempo, retro, and electro sounds. Wander the world’s music with me, but leave your cool at the door.
+          </p>
+          <p>
+            Operating out of Charlotte, North Carolina, I skip Top 40 playlists and laptops in favor of physical crates—digging through lounge, exotic, slower tribal, dark, and eccentric dance records. Whether scoring an intimate wine bar evening, an art opening, or a late-night party, each set is built around the mood, acoustics, and pacing of the room.
+          </p>
+          <p>
+            Beyond standard bookings, my practice branches into sensory world-building projects—pairing themed vinyl curation with print zines, collage, and beverage pairings.
+          </p>
+          <p>
+            Peace,<br />
+            Nash
+          </p>
+        </div>
+
+        <figure class="media-frame">
+          <!-- Replace this placeholder div with:
+               <img src="/assets/images/about/nash-booth.jpg" alt="Nash spinning all-vinyl records behind the turntables" class="ratio-portrait" /> -->
+          <div class="photo-placeholder ratio-portrait">
+            <strong>Lead Portrait / Booth Shot</strong>
+            <span>4:5 Portrait · /assets/images/about/nash-booth.jpg</span>
+          </div>
+          <figcaption class="media-caption">All-vinyl setup — no laptops, no waveforms.</figcaption>
+        </figure>
+      </section>
+
+      <!-- 3-Image Supporting Atmosphere Strip -->
+      <section class="section" aria-labelledby="gallery-heading">
+        <p class="section-label" id="gallery-heading">In the Room</p>
+        <div class="photo-strip">
+          <figure class="media-frame">
+            <!-- Replace with: <img src="/assets/images/about/crates-detail.jpg" alt="Close-up of vinyl records and sleeves" class="ratio-landscape" /> -->
+            <div class="photo-placeholder ratio-landscape">
+              <strong>Tactile Detail</strong>
+              <span>4:3 Landscape · Crates / Hands on Vinyl</span>
+            </div>
+            <figcaption class="media-caption">Digging through the crates.</figcaption>
+          </figure>
+
+          <figure class="media-frame">
+            <!-- Replace with: <img src="/assets/images/about/room-vibe.jpg" alt="Moody lighting and atmosphere during a vinyl set" class="ratio-landscape" /> -->
+            <div class="photo-placeholder ratio-landscape">
+              <strong>Room Atmosphere</strong>
+              <span>4:3 Landscape · Lighting &amp; Space</span>
+            </div>
+            <figcaption class="media-caption">Setting the mood at Substrate.</figcaption>
+          </figure>
+
+          <figure class="media-frame">
+            <!-- Replace with: <img src="/assets/images/about/analog-artifacts.jpg" alt="Printed zine and collage artwork paired with records" class="ratio-landscape" /> -->
+            <div class="photo-placeholder ratio-landscape">
+              <strong>Analog World-Building</strong>
+              <span>4:3 Landscape · Zines / Pairings</span>
+            </div>
+            <figcaption class="media-caption">Print, collage, and sound curation.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Selected Appearances -->
+      <section class="section" aria-labelledby="venues-heading">
+        <p class="section-label">Selected Appearances</p>
+        <h2 class="section-title" id="venues-heading">Rooms &amp; Spaces</h2>
+        <p>Available for wine bars, listening rooms, galleries, parties, and private events across Charlotte and beyond.</p>
+        <ul class="venue-strip">
+          <li>Substrate (Charlotte, NC)</li>
+          <li>H.M.S. Residency</li>
+          <li>Private Events &amp; Gatherings</li>
+          <!-- Add additional past venues/events here as your list grows -->
+        </ul>
+      </section>
+
+      <!-- Booking Call to Action -->
+      <section class="section" aria-labelledby="about-booking-heading">
+        <p class="section-label">Bookings &amp; Collaborations</p>
+        <h2 class="section-title" id="about-booking-heading">Get in Touch</h2>
+        <p>Looking to curate an evening, radio guest mix, or collaborative event?</p>
+        <a class="btn" href="mailto:booking@thenashcut.com">booking@thenashcut.com</a>
+      </section>
+    </div>
   </main>
-  <script>
-    const menuButton = document.querySelector(".menu-button");
-    const navigationLinks = document.querySelector(".nav-links");
-  
-    menuButton.addEventListener("click", () => {
-      const isOpen =
-        menuButton.getAttribute("aria-expanded") === "true";
-  
-      menuButton.setAttribute(
-        "aria-expanded",
-        String(!isOpen)
-      );
-  
-      menuButton.setAttribute(
-        "aria-label",
-        isOpen
-          ? "Open navigation menu"
-          : "Close navigation menu"
-      );
-  
-      menuButton.classList.toggle("is-open");
-      navigationLinks.classList.toggle("is-open");
-    });
-  
-    navigationLinks.addEventListener("click", (event) => {
-      if (event.target.matches("a")) {
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute(
-          "aria-label",
-          "Open navigation menu"
-        );
-  
-        menuButton.classList.remove("is-open");
-        navigationLinks.classList.remove("is-open");
-      }
-    });
-  </script>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a class="contact-link" href="mailto:booking@thenashcut.com">booking@thenashcut.com</a>
+      <a class="contact-link" href="https://www.instagram.com/thenashcut" target="_blank" rel="noopener noreferrer">@thenashcut</a>
+    </div>
+    <p>&copy; 2026 The Nash Cut · Charlotte, NC</p>
+  </footer>
 </body>
 </html>
