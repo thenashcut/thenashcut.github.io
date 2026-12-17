@@ -1,13 +1,82 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>nash | vinyl jockey</title>
+  <title>Projects | The Nash Cut — Vinyl DJ in Charlotte, NC</title>
   <link rel="icon" type="image/png" href="/nash_circle_wave2.png" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
   <script src="/assets/js/navigation.js" defer></script>
+
+  <style>
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 28px;
+      border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14));
+      border-radius: 20px;
+      background: var(--surface-card, rgba(0, 0, 0, 0.3));
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.38);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    a.project-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    .project-tag {
+      margin: 0 0 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-subtle, rgba(255, 255, 255, 0.56));
+    }
+
+    .project-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      color: var(--text-main, #ffffff);
+    }
+
+    .project-card p {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-muted, rgba(255, 255, 255, 0.78));
+    }
+
+    .project-link-label {
+      display: inline-block;
+      margin-top: 24px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+    }
+
+    .project-card.is-coming-soon {
+      opacity: 0.72;
+      border-style: dashed;
+    }
+
+    @media (max-width: 720px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -27,108 +96,73 @@
       </button>
 
       <ul class="nav-links" id="navigation-links">
-        <li><a href="/" aria-current="page">Home</a></li>
+        <li><a href="/">Home</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/schedule/">Schedule</a></li>
         <li><a href="/mixes/">Mixes</a></li>
-        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/projects/" aria-current="page">Projects</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
-    <!-- Centered Business Card Hero -->
-    <section class="hero" aria-label="Introduction">
-      <div class="hero-card">
-        <h1>
-          <img src="/Nash_logo_white.svg" alt="The Nash Cut" class="logo" />
-        </h1>
-        <p class="tagline">vinyl jockey | charlotte, nc</p>
-        <p>playing bars, parties, and private events.</p>
-        <p>
-          <a href="/schedule/">Upcoming gigs</a>
-        </p>
-        <p>
-          <a class="contact-link" href="mailto:booking@thenashcut.com">
-            booking@thenashcut.com
-          </a>
-        </p>
-        <p>
-          IG:
-          <a
-            class="contact-link"
-            href="https://www.instagram.com/thenashcut"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            @thenashcut
-          </a>
-        </p>
-      </div>
-    </section>
-
-    <!-- Layered Sections Below the Fold -->
+  <main class="page-main">
     <div class="container">
-      <!-- Next Scheduled Appearance -->
-      <section class="section" aria-labelledby="next-gig-heading">
-        <p class="section-label">On Deck</p>
-        <h2 class="section-title" id="next-gig-heading">Next Appearance</h2>
-        <div class="panel">
-          <p><strong>Saturday, December 19, 2026 · 8:00 PM – Late</strong></p>
-          <p>H.M.S. at Substrate — Charlotte, NC</p>
-          <p>Bringing that herbaceous monk sound. Vinyl set paired with some particularly botanical vermouths on special.</p>
-          <a class="btn" href="/schedule/">Full Schedule</a>
-        </div>
-      </section>
+      <header class="page-header">
+        <h1 class="section-label">Projects</h1>
+        <p class="page-intro">
+          Recurring residencies, b2b experiments, and tactile world-building series beyond standard booth sets.
+        </p>
+      </header>
 
-      <section class="section" aria-labelledby="bio-heading">
-        <p class="section-label" id="bio-heading">Sound &amp; Approach</p>
-        <div class="panel" style="max-width: 720px;">
-          <p>Dear Listener,</p>
-          <p>
-            I spin all-vinyl sets to escape the screens I stare at during my nine-to-five.
-          </p>
-          <p>
-            Prepare for an odd aural odyssey: a meandering trip through field recordings under an ambient sky; a serpentine stroll stretching across downtempo, retro, and electro sounds.
-          </p>
-          <p>
-            Wander the world’s music with me, but leave your cool at the door.
-          </p>
-          <p>
-            Peace,<br />
-            Nash
-          </p>
-        </div>
-      </section>
+      <section class="projects-grid" aria-label="Featured projects">
+        <!-- Live Page: H.M.S. -->
+        <a class="project-card" href="/projects/HMS/">
+          <div>
+            <p class="project-tag">Residency · Substrate</p>
+            <h2>H.M.S.</h2>
+            <p>
+              All-vinyl evenings pairing eccentric, downtempo, lounge, and slower tribal records with herbaceous vermouth specials.
+            </p>
+          </div>
+          <span class="project-link-label">View H.M.S. &rarr;</span>
+        </a>
 
-      <!-- Projects Preview -->
-      <section class="section" aria-labelledby="projects-heading">
-        <p class="section-label">Series &amp; Curations</p>
-        <h2 class="section-title" id="projects-heading">Projects</h2>
-        <div class="card-grid">
-          <article class="panel">
-            <h3>Weird Frontiers</h3>
-            <p>An ongoing multimedia mix and zine series meant to challenge my creative and intellectual boundaries.</p>
-          </article>
-          <article class="panel">
-            <h3>Jus bt Us</h3>
-            <p>Yorgy & Nash bringing you b2b experiences. All-vinyl, off-the-record.</p>
-          </article>
-          <article class="panel">
-            <h3>Laffs on Wax</h3>
-            <p>Created by Nate Seaman, Laffs On Wax is an avant-garde comedy show blending live stand-up performance with vinyl comedy records.</p>
-          </article>
-        </div>
-        <p><a class="btn" href="/projects/">Explore Projects</a></p>
-      </section>
+        <!-- External Link: Jus bt Us -->
+        <a class="project-card" href="https://jusbtus.com/friendsgiving2026" target="_blank" rel="noopener noreferrer">
+          <div>
+            <p class="project-tag">B2B Duo · Yorgy &amp; Nash</p>
+            <h2>Jus bt Us</h2>
+            <p>
+              Back-to-back DJ sessions and event recaps—including the Friendsgiving 2026 set recording and behind-the-scenes footage.
+            </p>
+          </div>
+          <span class="project-link-label">Visit jusbtus.com &rarr;</span>
+        </a>
 
-      <!-- Booking Call to Action -->
-      <section class="section" aria-labelledby="booking-heading">
-        <p class="section-label">Inquiries</p>
-        <h2 class="section-title" id="booking-heading">Book a Set</h2>
-        <p>Available for listening bars, wine bars, gallery openings, radio guest mixes, and private events.</p>
-        <a class="btn" href="mailto:booking@thenashcut.com">booking@thenashcut.com</a>
+        <!-- Coming Soon: Weird Frontiers -->
+        <div class="project-card is-coming-soon">
+          <div>
+            <p class="project-tag">Mix &amp; Print Zine Series</p>
+            <h2>Weird Frontiers</h2>
+            <p>
+              Ongoing multimedia mix and print zine series combining collage, physical ephemera, and eccentric audio curation.
+            </p>
+          </div>
+          <span class="project-link-label">Coming soon</span>
+        </div>
+
+        <!-- Coming Soon: Laffs on Wax -->
+        <div class="project-card is-coming-soon">
+          <div>
+            <p class="project-tag">Vinyl Series</p>
+            <h2>Laffs on Wax</h2>
+            <p>
+              Curated comedy and novelty vinyl explorations—details and archive landing soon.
+            </p>
+          </div>
+          <span class="project-link-label">Coming soon</span>
+        </div>
       </section>
     </div>
   </main>
