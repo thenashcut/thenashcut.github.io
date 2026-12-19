@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laffs on Wax | Audio support from Nash/title>
   <link rel="icon" type="image/png" href="/nash_circle_wave2.png" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
   <script src="/assets/js/navigation.js" defer></script>
 
   <style>
-    .hms-card {
+    .project-detail-card {
       width: min(760px, 100%);
       margin: 0 auto;
       padding: clamp(36px, 7vw, 72px) clamp(24px, 6vw, 60px);
@@ -19,56 +20,55 @@
       text-align: left;
     }
 
-    .hms-logo {
-      display: block;
-      width: min(460px, 90%);
-      height: auto;
-      margin: 0 auto 32px;
-    }
-
-    .hms-title {
+    .project-detail-title {
       margin: 0 0 24px;
-      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      font-size: clamp(2.1rem, 6vw, 3.2rem);
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.04em;
       text-align: center;
       color: var(--text-main, #ffffff);
     }
 
-    .hms-intro {
+    .project-detail-intro {
       margin: 0;
       color: var(--text-main, #ffffff);
-      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      font-size: clamp(1.15rem, 2.8vw, 1.45rem);
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .hms-copy {
-      margin-top: 36px;
+    .project-detail-media {
+      margin: 32px 0 0;
     }
 
-    .hms-copy p {
+    .project-detail-media img {
+      display: block;
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .project-detail-copy {
+      margin-top: 32px;
+    }
+
+    .project-detail-copy p {
       margin: 0;
       color: rgba(255, 255, 255, 0.84);
       font-size: clamp(1rem, 2.3vw, 1.15rem);
       line-height: 1.7;
     }
 
-    .hms-copy p + p {
-      margin-top: 22px;
+    .project-detail-copy p + p {
+      margin-top: 20px;
     }
 
-    .hms-highlight {
-      color: #ffffff;
-      font-weight: 700;
-    }
-
-    /* Optional Responsive 16:9 YouTube / Video Embed */
+    /* Optional Responsive 16:9 Video Embed */
     .video-wrapper {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      margin-top: 40px;
+      margin-top: 36px;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -84,7 +84,7 @@
       border: 0;
     }
 
-    .hms-meta {
+    .project-detail-meta {
       margin-top: 36px;
       padding-top: 24px;
       border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14));
@@ -98,16 +98,16 @@
     }
 
     @media (max-width: 520px) {
-      .hms-card {
+      .project-detail-card {
         border-radius: 20px;
       }
 
-      .hms-copy {
-        margin-top: 28px;
+      .project-detail-copy {
+        margin-top: 24px;
       }
 
       .video-wrapper {
-        margin-top: 32px;
+        margin-top: 28px;
         border-radius: 12px;
       }
     }
@@ -135,7 +135,7 @@
         <li><a href="/about/">About</a></li>
         <li><a href="/schedule/">Schedule</a></li>
         <li><a href="/mixes/">Mixes</a></li>
-        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/projects/" aria-current="page">Projects</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
     </nav>
@@ -143,30 +143,35 @@
 
   <main class="page-main">
     <div class="container">
-      <article class="hms-card">
-  
-        <!-- Replace the h1 below with an <img> if you upload a custom H.M.S. graphic:
-             <img src="/assets/images/hms/hms-wordmark.png" alt="H.M.S." class="hms-logo" /> -->
-        <h1 class="hms-title">H.M.S.</h1>
+      <article class="project-detail-card">
+        <p class="section-label" style="text-align: center;">Vinyl Series</p>
+        <h1 class="project-detail-title">Laffs on Wax</h1>
 
-        <p class="hms-intro">
-          All-vinyl evenings pairing eccentric, downtempo, lounge, and slower tribal records with herbaceous vermouth specials at Substrate.
+        <p class="project-detail-intro">
+          Exploring comedy on wax and subjecting you to it in-person! 
         </p>
 
-        <div class="hms-copy">
+        <!-- Swap src below with your uploaded 4:3 image (1200x900 .jpg recommended) -->
+        <figure class="project-detail-media">
+          <img
+            src="/assets/images/projects/laffs-on-wax.jpg"
+            alt="Laffs on Wax flyer and vinyl showcase"
+            class="ratio-landscape"
+          />
+          <figcaption class="media-caption">Event documentation from Laffs on Wax.</figcaption>
+        </figure>
+
+        <div class="project-detail-copy">
           <p>
-            No screens, no waveforms, no Top 40—just physical crates, low lighting, and something botanical in the glass.
-          </p>
-          <p>
-            Next gathering: <span class="hms-highlight">December 19, 2026</span> at Substrate. Come back here after the night for the recording and behind-the-scenes footage.
+            Add a quick paragraph here with the date, venue, and vibe of the night—what records made it into the set, and how the room reacted.
           </p>
         </div>
 
-        <!-- Uncomment when your YouTube video or recap is ready:
+        <!-- Uncomment if you want to embed a YouTube recap or clip:
         <div class="video-wrapper">
           <iframe
             src="https://www.youtube-nocookie.com/embed/YOUR_VIDEO_ID"
-            title="H.M.S. at Substrate — Full Set & Recap"
+            title="Laffs on Wax — Clip & Recap"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
@@ -174,9 +179,9 @@
         </div>
         -->
 
-        <div class="hms-meta">
-          <span>curated by nash</span>
-          <a class="btn" href="mailto:booking@thenashcut.com">booking@thenashcut.com</a>
+        <div class="project-detail-meta">
+          <span>Curated by Nash</span>
+          <a class="btn" href="/projects/">&larr; Back to Projects</a>
         </div>
       </article>
     </div>
