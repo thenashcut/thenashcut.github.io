@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/nash_circle_wave2.png" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/navigation.js" defer></script>
+
+  <style>
+    .hms-card {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: clamp(36px, 7vw, 72px) clamp(24px, 6vw, 60px);
+      background: var(--surface-card, rgba(0, 0, 0, 0.3));
+      border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14));
+      border-radius: 28px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
+      text-align: left;
+    }
+
+    .hms-logo {
+      display: block;
+      width: min(460px, 90%);
+      height: auto;
+      margin: 0 auto 32px;
+    }
+
+    .hms-title {
+      margin: 0 0 24px;
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-align: center;
+      color: var(--text-main, #ffffff);
+    }
+
+    .hms-intro {
+      margin: 0;
+      color: var(--text-main, #ffffff);
+      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .hms-copy {
+      margin-top: 36px;
+    }
+
+    .hms-copy p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: clamp(1rem, 2.3vw, 1.15rem);
+      line-height: 1.7;
+    }
+
+    .hms-copy p + p {
+      margin-top: 22px;
+    }
+
+    .hms-highlight {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Optional Responsive 16:9 YouTube / Video Embed */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin-top: 40px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #000000;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .hms-meta {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.92rem;
+      color: var(--text-muted, rgba(255, 255, 255, 0.72));
+    }
+
+    @media (max-width: 520px) {
+      .hms-card {
+        border-radius: 20px;
+      }
+
+      .hms-copy {
+        margin-top: 28px;
+      }
+
+      .video-wrapper {
+        margin-top: 32px;
+        border-radius: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-brand" href="/">nash</a>
+
+      <button
+        class="menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navigation-links"
+        aria-label="Open navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="navigation-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/schedule/">Schedule</a></li>
+        <li><a href="/mixes/">Mixes</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <article class="hms-card">
+  
+        <!-- Replace the h1 below with an <img> if you upload a custom H.M.S. graphic:
+             <img src="/assets/images/hms/hms-wordmark.png" alt="H.M.S." class="hms-logo" /> -->
+        <h1 class="hms-title">H.M.S.</h1>
+
+        <p class="hms-intro">
+          All-vinyl evenings pairing eccentric, downtempo, lounge, and slower tribal records with herbaceous vermouth specials at Substrate.
+        </p>
+
+        <div class="hms-copy">
+          <p>
+            No screens, no waveforms, no Top 40—just physical crates, low lighting, and something botanical in the glass.
+          </p>
+          <p>
+            Next gathering: <span class="hms-highlight">December 19, 2026</span> at Substrate. Come back here after the night for the recording and behind-the-scenes footage.
+          </p>
+        </div>
+
+        <!-- Uncomment when your YouTube video or recap is ready:
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/YOUR_VIDEO_ID"
+            title="H.M.S. at Substrate — Full Set & Recap"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        -->
+
+        <div class="hms-meta">
+          <span>curated by nash</span>
+          <a class="btn" href="mailto:booking@thenashcut.com">booking@thenashcut.com</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a class="contact-link" href="mailto:booking@thenashcut.com">booking@thenashcut.com</a>
+      <a class="contact-link" href="https://www.instagram.com/thenashcut" target="_blank" rel="noopener noreferrer">@thenashcut</a>
+    </div>
+    <p>&copy; 2026 The Nash Cut · Charlotte, NC</p>
+  </footer>
+</body>
+</html>
