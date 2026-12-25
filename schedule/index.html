@@ -3,265 +3,181 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Upcoming | Nash</title>
+  <title>Schedule | Nash</title>
   <link rel="icon" type="image/png" href="/nash_circle_wave2.png" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/navigation.js" defer></script>
 
   <style>
-    .site-header {
-  width: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 10;
-  padding: 20px 24px;
-}
-
-.site-nav {
-  width: min(1100px, 100%);
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.nav-brand {
-  color: #ffffff;
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  text-transform: lowercase;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.nav-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: color 0.2s ease, opacity 0.2s ease;
-}
-
-.nav-links a:hover {
-  color: #ffffff;
-}
-
-.nav-links a:focus-visible,
-.nav-brand:focus-visible,
-.menu-button:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 5px;
-}
-
-/* Hamburger button is hidden on larger screens. */
-.menu-button {
-  display: none;
-  width: 44px;
-  height: 44px;
-  padding: 10px;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.menu-button span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  margin: 5px 0;
-  background: #ffffff;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-/* Mobile navigation */
-@media (max-width: 700px) {
-  .site-header {
-    padding: 16px 18px;
-  }
-
-  .menu-button {
-    display: block;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 70px;
-    right: 18px;
-    width: min(260px, calc(100vw - 36px));
-    padding: 12px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
-    background: rgba(12, 12, 12, 0.97);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 14px;
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.48);
-  }
-
-  .nav-links.is-open {
-    display: flex;
-  }
-
-  .nav-links a {
-    width: 100%;
-    padding: 8px 14px;
-    border-radius: 8px;
-  }
-
-  .nav-links a:hover {
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .menu-button.is-open span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-
-  .menu-button.is-open span:nth-child(2) {
-    opacity: 0;
-  }
-
-  .menu-button.is-open span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-}
-
-    * {
-      box-sizing: border-box;
+    .gig-list {
+      list-style: none;
+      margin: 20px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14));
     }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 110px 24px 40px;
-      background: radial-gradient(
-        circle at center,
-        #2a2a2a 0%,
-        #111 55%,
-        #050505 100%
-      );
-      color: #ffffff;
-      font-family: Arial, Helvetica, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 24px;
+    .gig-row {
+      display: grid;
+      grid-template-columns: 140px 1fr auto;
+      gap: 16px;
+      align-items: baseline;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14));
     }
 
-    .content {
-      max-width: 720px;
-      width: 100%;
-      padding: 48px 28px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-      background: rgba(0, 0, 0, 0.28);
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    .gig-date {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle, rgba(255, 255, 255, 0.6));
+      white-space: nowrap;
     }
 
-    .logo {
+    .gig-info strong {
       display: block;
-      width: min(420px, 85%);
-      height: auto;
-      margin: 0 auto 32px;
+      font-size: 1.08rem;
+      color: var(--text-main, #ffffff);
+      margin-bottom: 2px;
     }
 
-    h1 {
-      margin: 0 0 30px;
-      font-size: clamp(2rem, 7vw, 3.5rem);
+    .gig-info span {
+      font-size: 0.92rem;
+      color: var(--text-muted, rgba(255, 255, 255, 0.72));
     }
 
-    .event {
-      padding: 20px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .event:last-of-type {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .event h2 {
-      margin: 0 0 8px;
-      font-size: 1.3rem;
-    }
-
-    .event p {
-      margin: 5px 0;
-      color: rgba(255, 255, 255, 0.75);
-    }
-
-    a {
+    .gig-link {
+      font-size: 0.88rem;
+      font-weight: 700;
       color: #ffffff;
-      text-underline-offset: 5px;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
-    nav {
-      margin-top: 32px;
+    .gig-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Collapsible Archive */
+    .archive-toggle {
+      margin-top: 28px;
+    }
+
+    .archive-toggle summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      list-style: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffffff;
+      padding: 10px 18px;
+      border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.24));
+      border-radius: 999px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .archive-toggle summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .archive-toggle summary::before {
+      content: "+";
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .archive-toggle[open] summary::before {
+      content: "−";
+    }
+
+    .archive-toggle summary:hover {
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .archive-year {
+      margin: 32px 0 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-subtle, rgba(255, 255, 255, 0.56));
+    }
+
+    .empty-state {
+      margin-top: 20px;
+      padding: 20px 24px;
+      border: 1px dashed var(--border-subtle, rgba(255, 255, 255, 0.2));
+      border-radius: 14px;
+      color: var(--text-muted, rgba(255, 255, 255, 0.72));
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      .gig-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .gig-link {
+        margin-top: 4px;
+      }
     }
   </style>
 </head>
-
 <body>
   <header class="site-header">
-  <nav class="site-nav" aria-label="Main navigation">
-    <a class="nav-brand" href="/">
-      Nash
-    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-brand" href="/">nash</a>
 
-    <button
-      class="menu-button"
-      type="button"
-      aria-expanded="false"
-      aria-controls="navigation-links"
-      aria-label="Open navigation menu"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+      <button
+        class="menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navigation-links"
+        aria-label="Open navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-    <ul class="nav-links" id="navigation-links">
-      <li><a href="/">Home</a></li>
-      <li><a href="/about/">About</a></li>
-      <li><a href="/schedule/">Schedule</a></li>
-      <li><a href="/mixes/">Mixes</a></li>
-      <li><a href="/contact/">Contact</a></li>
-    </ul>
-  </nav>
-</header>
+      <ul class="nav-links" id="navigation-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/schedule/" aria-current="page">Schedule</a></li>
+        <li><a href="/mixes/">Mixes</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <main class="content">
-    <a href="../">
-      <img
-        src="../Nash_logo_white.svg"
-        alt="The Nash Cut"
-        class="logo"
-      />
-    </a>
+  <main class="page-main">
+    <div class="container">
+      <header class="page-header">
+        <h1 class="section-label">Schedule</h1>
+        <p class="page-intro">
+          Upcoming appearances and an ongoing log of past sets.
+        </p>
+      </header>
 
-    <h1>On Deck</h1>
+      <!-- ON DECK -->
+      <section class="section" aria-labelledby="on-deck-heading">
+        <h2 class="section-label" id="on-deck-heading">On Deck</h2>
 
      <section class="event">
       <h2>H.M.S.</h2>
       <p>Saturday, December 19 · 8-Late</p>
       <p>Substrate · 512 E 15th St, Charlotte, NC 28206</p>
     </section>
-
-     <section class="event">
+        </p>
+      </section>
+      
+    <section class="event">
       <h2>Saudade's Burnt Velvet (b2b with Saudade)</h2>
       <p>Saturday, December 26 · 8-11pm</p>
       <p>Substrate · 512 E 15th St, Charlotte, NC 28206</p>
@@ -280,48 +196,67 @@
     </section>
 
 
+      <!-- PAST (Recent Highlights) -->
+      <section class="section" aria-labelledby="past-heading">
+        <h2 class="section-label" id="past-heading">Past</h2>
 
-    <nav>
-      <a href="../">← Back home</a>
-    </nav>
+        <ul class="gig-list">
+          <li class="gig-row">
+            <span class="gig-date">Dec 19, 2026</span>
+            <div class="gig-info">
+              <strong>H.M.S.</strong>
+              <span>Substrate · Charlotte, NC</span>
+            </div>
+            <a class="gig-link" href="/projects/HMS/">Details &rarr;</a>
+          </li>
+
+          <li class="gig-row">
+            <span class="gig-date">Nov 2026</span>
+            <div class="gig-info">
+              <strong>Jus bt Us — Friendsgiving 2026</strong>
+              <span>b2b with Yorgy · Charlotte, NC</span>
+            </div>
+            <a class="gig-link" href="https://jusbtus.com/friendsgiving2026" target="_blank" rel="noopener noreferrer">Recap &rarr;</a>
+          </li>
+        </ul>
+
+        <!-- COLLAPSIBLE FULL ARCHIVE -->
+        <details class="archive-toggle">
+          <summary>View full archive</summary>
+
+          <p class="archive-year">2026</p>
+          <ul class="gig-list">
+            <li class="gig-row">
+              <span class="gig-date">Month DD</span>
+              <div class="gig-info">
+                <strong>Event or Residency Name</strong>
+                <span>Venue · Charlotte, NC</span>
+              </div>
+            </li>
+            <!-- Duplicate an <li class="gig-row"> block for each older gig -->
+          </ul>
+
+          <p class="archive-year">2025</p>
+          <ul class="gig-list">
+            <li class="gig-row">
+              <span class="gig-date">Month DD</span>
+              <div class="gig-info">
+                <strong>Event or Venue Name</strong>
+                <span>Venue · Charlotte, NC</span>
+              </div>
+            </li>
+          </ul>
+        </details>
+      </section>
+    </div>
   </main>
-  <script>
-  const menuButton = document.querySelector(".menu-button");
-  const navigationLinks = document.querySelector(".nav-links");
 
-  menuButton.addEventListener("click", () => {
-    const isOpen =
-      menuButton.getAttribute("aria-expanded") === "true";
-
-    menuButton.setAttribute(
-      "aria-expanded",
-      String(!isOpen)
-    );
-
-    menuButton.setAttribute(
-      "aria-label",
-      isOpen
-        ? "Open navigation menu"
-        : "Close navigation menu"
-    );
-
-    menuButton.classList.toggle("is-open");
-    navigationLinks.classList.toggle("is-open");
-  });
-
-  navigationLinks.addEventListener("click", (event) => {
-    if (event.target.matches("a")) {
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute(
-        "aria-label",
-        "Open navigation menu"
-      );
-
-      menuButton.classList.remove("is-open");
-      navigationLinks.classList.remove("is-open");
-    }
-  });
-</script>
-
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a class="contact-link" href="mailto:booking@thenashcut.com">booking@thenashcut.com</a>
+      <a class="contact-link" href="https://www.instagram.com/thenashcut" target="_blank" rel="noopener noreferrer">@thenashcut</a>
+    </div>
+    <p>&copy; 2026 The Nash Cut · Charlotte, NC</p>
+  </footer>
 </body>
 </html>
