@@ -464,3 +464,15 @@ a:hover {
   margin: 0 3px;
   filter: invert(1) brightness(1.15);
 }
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-logo {
+  display: block;
+  height: 28px; /* Adjust between 24px–36px if you want it smaller or larger */
+  width: auto;
+  filter: invert(1) brightness(1.15);
+}
